@@ -143,16 +143,22 @@ commit B "add row summary" didnt stop because it changed only body(), which main
 
 | Mode | What it did in this exercise |
 |---|---|
-| `--soft` | TODO |
-| `--mixed` | TODO |
-| `--hard` | TODO |
+| `--soft` | moves the branch back but keeps the changes staged |
+| `--mixed` | moves the branch back and keeps the changes as unstaged files, this is the default and we used it in the debug commit |
+| `--hard` | moves the branch back and also deletes the changes |
 
-**Why the bug fix had to be a revert:** TODO
+**Why the bug fix had to be a revert:** 
+the bug was already on origin/main so others might have it. revert adds a new commit that undoes it without rewriting shared history,  thats why normal push worked without --force
 
 **Final `git lg`:**
 
 ```text
-TODO
+* d169668 (HEAD -> main, origin/main) Revert "Introduce shouting bug"
+* 5592b77 Add config loader
+* 39ac264 Add docs
+* a160696 Introduce shouting bug
+* 875544b Add farewell module
+* 3fa09cd Add greeting module
 ```
 
 ## Exercise 5 · Disaster recovery with reflog
