@@ -47,8 +47,22 @@ it was safe because, the merge hadnt created a commit yet and our working tree w
 
 **The `inventory.py` conflict as Git showed it:**
 
-```text
-TODO
+```
+<<<<<<< HEAD
+def total_value(items, discount_pct=0):
+    """Return the total value of (price, qty) items after a percentage discount."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    return round(subtotal * (100 - discount_pct) / 100, 2)
+||||||| 4920ff2
+def total_value(items):
+    """Return the total value of (price, qty) items."""
+    return sum(line_total(p, q) for p, q in items)
+=======
+def total_value(items, tax_pct=0):
+    """Return the total value of (price, qty) items including sales tax."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    return round(subtotal * (100 + tax_pct) / 100, 2)
+>>>>>>> feature/tax
 ```
 
 **My final `total_value`:**
