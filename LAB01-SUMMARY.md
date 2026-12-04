@@ -19,13 +19,29 @@ How to fill this in
 
 **Conflicted `team.md` (with diff3 markers):**
 
-```text
-TODO
 ```
+# Team
 
-**What base / ours / theirs represented here:** TODO
+<<<<<<< HEAD
+Lead: Ravi
+||||||| 8a84caf
+Lead: TBD
+=======
+Lead: Asha
+>>>>>>> feature/lead
+Repo: cce5051
+```
+**What base / ours / theirs represented here:** 
 
-**What `git merge --abort` restored and why it was safe:** TODO
+base - the last commit ( 8a84caf)that both branches shared where Lead: TBD
+ours - main which changed the line  to Lead: Ravi
+theirs - feature/lead which changed the line to Lead: Asha
+Why it conflicted: both sides changed the same line away from the base in different ways, so Git couldn't choose
+
+**What `git merge --abort` restored and why it was safe:** 
+
+restored team.md to Lead: Ravi with no markers, main stayed at "Set lead to ravi"
+it was safe because, the merge hadnt created a commit yet and our working tree was clean before we started.
 
 ## Exercise 2 · Multi-file conflicts
 
@@ -211,8 +227,8 @@ TODO
 
 ## Declaration
 
-- **AI assistance used:** <yes/no>  <!-- replace with yes or no -->
-- **If yes, which tool and for what:** TODO  <!-- write "n/a" if no -->
+- **AI assistance used:** <yes>  
+- **If yes, which tool and for what:** Claude, to explain Git concepts and conflict markers, help with WSL/VS Code setup, and review my written answers.
 
 I confirm that all command output above was produced in my own terminal, and the explanations are
 my own.
