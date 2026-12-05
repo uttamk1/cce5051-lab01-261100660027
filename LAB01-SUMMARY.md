@@ -283,14 +283,26 @@ would have destroyed colleagues "add payment validation" commit
 **Graph of try-noff / try-squash / try-ff:**
 
 ```text
-TODO
+* 0a978c9 (try-ff) Add notification docs
+* 8ae9589 Add SMS channel
+* 810e3df Add email channel
+| * 741b1e7 (try-squash) Add email and SMS notifications
+|/  
+| * 5e88de4 (try-noff) Merge branch 'feature/notifications' into try-noff
+|/| 
+| * 8569ff9 (feature/notifications) Add notification docs
+| * dbcd878 Add SMS channel
+| * 7ded327 Add email channel
+* | 0ee5385 (HEAD -> main) Update license holder
+|/  
+* 7ad2f30 Initial notifier
 ```
 
 | Strategy | History shape | Keeps individual commits? | Easy to revert a whole feature? |
 |---|---|---|---|
-| Merge commit (`--no-ff`) | TODO | TODO | TODO |
-| Rebase + fast-forward | TODO | TODO | TODO |
-| Squash | TODO | TODO | TODO |
+| Merge commit (`--no-ff`) |Branched: feature commits stay on a side line, joined to main by a merge commit with two parents (5e88de4) | Yes, all 3 (7ded327, dbcd878, 8569ff9) | Yes, one step: `git revert -m 1 <merge commit>` undoes the whole feature |
+| Rebase + fast-forward |  Linear: the 3 commits replayed on top of main, no merge commit | Yes, all 3, but with new hashes (810e3df, 8ae9589, 0a978c9) | Harder: you have to revert each of the 3 commits |
+| Squash | Linear: one single commit on top of main (741b1e7) | No, the 3 commits are combined into one | Yes, revert that one commit |
 
 ## Exercise 9 · Capstone: worktrees & parallel agents
 
