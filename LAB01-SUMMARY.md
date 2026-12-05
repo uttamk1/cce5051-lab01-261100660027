@@ -232,25 +232,51 @@ tree after:  330c62f8a165d208f42487788cd8820ecb5a1203
 tree id is a fingerprint of all the files, if its the same as before, then rebase only changed the history( commits and messages) and not the code
 
 **Part B: reflog line and command used:**
+```text
+5768679 feature/export@{1}: commit: Add XML exporter
+git reset --hard feature/export@{1}
+```
 
-
-**When I'd use `squash` instead of `fixup`:** TODO
+**When I'd use `squash` instead of `fixup`:** 
+use squash if the u want to keep messages of both the commits , when the second commit message is worth keeping
+fix up throws the message away
 
 ## Exercise 7 · `rebase --onto` & `--force-with-lease`
 
 **`git lg` before and after `--onto`:**
 
 ```text
-TODO
+before
+* 804e1fa (HEAD -> main, origin/main) Add logging
+| * c91e6fb (origin/feature/payments, feature/payments) Add payment API
+| * aa122cc Add payment model
+| * d31cf8f (origin/feature/legacy-ui, feature/legacy-ui) Legacy UI: old layout
+| * 06d899b Legacy UI: old theme
+|/  
+* e7fbc38 Initial app
+
+after
+* e6a20de (HEAD -> feature/payments) Add payment API
+* cc3a469 Add payment model
+* 804e1fa (origin/main, main) Add logging
+| * c91e6fb (origin/feature/payments) Add payment API
+| * aa122cc Add payment model
+| * d31cf8f (origin/feature/legacy-ui, feature/legacy-ui) Legacy UI: old layout
+| * 06d899b Legacy UI: old theme
+|/  
+* e7fbc38 Initial app
 ```
 
 **The `--force-with-lease` rejection message:**
 
 ```text
-TODO
+To /home/uttam/cce5051-lab01-sandbox/ex07-origin.git
+ ! [rejected]        feature/payments -> feature/payments (stale info)
+error: failed to push some refs to '/home/uttam/cce5051-lab01-sandbox/ex07-origin.git'
 ```
 
-**What `--force` would have destroyed:** TODO
+**What `--force` would have destroyed:** 
+would have destroyed colleagues "add payment validation" commit
 
 ## Exercise 8 · Merge vs rebase strategies
 
