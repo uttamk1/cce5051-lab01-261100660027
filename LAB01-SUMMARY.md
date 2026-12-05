@@ -238,7 +238,7 @@ git reset --hard feature/export@{1}
 ```
 
 **When I'd use `squash` instead of `fixup`:** 
-use squash if the u want to keep messages of both the commits , when the second commit message is worth keeping
+use squash if u want to keep messages of both the commits , when the second commit message is worth keeping
 fix up throws the message away
 
 ## Exercise 7 · `rebase --onto` & `--force-with-lease`
