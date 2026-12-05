@@ -22,13 +22,13 @@ How to fill this in
 ```
 # Team
 
-<<<<<<< HEAD
+  <<<<<<< HEAD
 Lead: Ravi
-||||||| 8a84caf
+  ||||||| 8a84caf
 Lead: TBD
-=======
+  =======
 Lead: Asha
->>>>>>> feature/lead
+  >>>>>>> feature/lead
 Repo: cce5051
 ```
 **What base / ours / theirs represented here:** 
@@ -48,21 +48,21 @@ it was safe because, the merge hadnt created a commit yet and our working tree w
 **The `inventory.py` conflict as Git showed it:**
 
 ```text
-<<<<<<< HEAD
+  <<<<<<< HEAD
 def total_value(items, discount_pct=0):
     """Return the total value of (price, qty) items after a percentage discount."""
     subtotal = sum(line_total(p, q) for p, q in items)
     return round(subtotal * (100 - discount_pct) / 100, 2)
-||||||| 4920ff2
+  ||||||| 4920ff2
 def total_value(items):
     """Return the total value of (price, qty) items."""
     return sum(line_total(p, q) for p, q in items)
-=======
+  =======
 def total_value(items, tax_pct=0):
     """Return the total value of (price, qty) items including sales tax."""
     subtotal = sum(line_total(p, q) for p, q in items)
     return round(subtotal * (100 + tax_pct) / 100, 2)
->>>>>>> feature/tax
+  >>>>>>> feature/tax
 ```
 
 **My final `total_value`:**
@@ -342,8 +342,10 @@ fixed it with git rebase --onto main agent/auth, done before auth was rebased.
 
 ## Evidence tasks
 
-- **E1 merge commit (hash):** TODO
-- **E2 pull request URL and merge button used:** TODO
+- **E1 merge commit (hash):** bf6fc0268c1561e7501c468c83c532132424d4a7
+- **E2 pull request URL and merge button used:** 
+https://github.com/uttamk1/cce5051-lab01-261100660027/pull/1
+Rebase and merge
 
 **`./scripts/check.sh all` and `./scripts/check.sh evidence`:**
 
@@ -386,7 +388,7 @@ TODO
 
 ## Declaration
 
-- **AI assistance used:** <yes>  
+- **AI assistance used:** yes
 - **If yes, which tool and for what:** Claude, to explain Git concepts and conflict markers, help with WSL/VS Code setup, and review my written answers.
 
 I confirm that all command output above was produced in my own terminal, and the explanations are
