@@ -2,7 +2,7 @@
 
 <!--
 How to fill this in
-- Replace every TODO. `./scripts/check.sh summary` lists any you missed.
+
 - Paste REAL output from your terminal inside ```text blocks. Trim long output, but don't edit it.
 - "What happened and why" must be in your own words: 2–5 sentences that explain, not describe.
 -->
@@ -11,7 +11,7 @@ How to fill this in
 - **ID:** 261100660027
 - **Repository:** https://github.com/uttamk1/cce5051-lab01-261100660027  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
 - **Final commit:** idk  <!-- `git log -1 --format=%H` of your last commit -->
-- **Git version:** 2.46.0  <!-- `git --version` on the lab machine -->
+- **Git version:** 2.34.1  <!-- `git --version` on the lab machine -->
 
 ---
 
@@ -344,13 +344,22 @@ fixed it with git rebase --onto main agent/auth, done before auth was rebased.
 
 - **E1 merge commit (hash):** bf6fc0268c1561e7501c468c83c532132424d4a7
 - **E2 pull request URL and merge button used:** 
-https://github.com/uttamk1/cce5051-lab01-261100660027/pull/1
-Rebase and merge
+https://github.com/uttamk1/cce5051-lab01-261100660027/pull/2 (Create a merge commit). Earlier PR #1 https://github.com/uttamk1/cce5051-lab01-261100660027/pull/1 used Rebase and merge, which the check can't detect.
 
 **`./scripts/check.sh all` and `./scripts/check.sh evidence`:**
 
 ```text
-TODO
+Result: 62 passed, 0 failed  (git 2.34.1)
+
+== evidence · your submission repo
+  (checking origin/main. Did you push, and pull after merging the PR?)
+  [PASS] E1: a merge on origin/main where both sides edited evidence/conflict.md
+  [PASS] E1: the strategy line was changed from TBD
+  [PASS] E2: evidence/strategy.md exists on origin/main
+  [PASS] E2: a pull request was merged on GitHub
+  [PASS] no conflict markers in the repo
+
+Result: 5 passed, 0 failed  (git 2.34.1)
 ```
 
 ---
@@ -361,28 +370,44 @@ TODO
 integration strategy would you recommend for feature branches, and why? What does the team give
 up with your choice?
 
-TODO
+Strategy: rebase + fast-forward for feature branches, merge commits for releases.
+
+- Why it fits: frequent small changes stay in a linear, readable history, `git bisect` can point at the exact commit that broke something, and release merges mark clear release points (see my Exercise 8 table).
+- Trade-off: reverting a whole feature means reverting several commits instead of one merge commit. Squash would make reverts easy but loses the individual commits; merge commits for every feature would make the graph busy.
 
 **D2. The golden rule.** State the golden rule of rebasing in your own words. Describe one
 situation where breaking it is acceptable, and what the team must do to make it safe.
 
-TODO
+- Rule: never rebase or rewrite commits that other people have already pulled or built work on.
+- Acceptable exception: my own private feature branch, or a shared branch where the team agrees to it first, like moving `feature/payments` off `feature/legacy-ui` in Exercise 7.
+- Making it safe: tell the team before rewriting, push with `--force-with-lease` (never plain `--force`), and teammates re-sync their copies right after.
 
 **D3. `--force-with-lease`.** Explain exactly what the "lease" checks, and describe a situation
 where even `--force-with-lease` can overwrite a colleague's work.
 
-TODO
+- What the lease checks: that the branch on the remote is still at the commit my `origin/<branch>` says it is. If someone pushed since my last fetch, the push is rejected with "stale info", which is what happened in Exercise 7.
+- When it can still overwrite work: if a background `git fetch` (from an IDE or a script) runs after a colleague pushes, `origin/<branch>` is updated without me ever looking at their commit. The lease then matches, and my force push deletes their work.
+- Fix: add `--force-if-includes`, which also checks that what I fetched is actually included in what I am pushing.
 
 **D4. Worktrees and AI agents.** You are running three AI coding agents in parallel on one
 repository. Why are worktrees a better fit than three clones? What new risk do they introduce,
 and how would you manage it?
 
-TODO
+- Why worktrees fit better than three clones: all worktrees share one repository, so a commit made in one is visible in the others immediately with no push or fetch (seen in Exercise 9, step 2). Objects are stored once, so it uses less disk. Git also refuses to check out the same branch in two worktrees ("already checked out"), so two agents cannot work on the same branch by accident.
+- New risk: every worktree has the same file names, so it is easy to edit or commit in the wrong folder. I did this myself: my CHANGELOG fix went into the billing worktree instead of search, and conflict markers got committed to main. Branches are also shared, so a rebase in one worktree changes what the others see, which is why billing's base had to be fixed before auth was rebased.
+- Managing it: give each worktree a clear name, check the folder path and `git status` before committing, and run `git worktree list` regularly.
 
 **D5. Recovery.** A teammate says *"I ran `git reset --hard` and lost a day's work"*. What
 questions do you ask first, and what will you try, in order?
 
-TODO
+- Questions first: Was the work committed (or at least `git add`ed) before the reset? Has anything run since, like `git gc` or a fresh clone? Was any of it pushed, stashed, or on another branch?
+- What I would try, in order:
+  1. `git reset --hard ORIG_HEAD`, because reset saves the old position there.
+  2. `git reflog` to find the commit from before the reset and reset back to it (like Exercise 5).
+  3. `git stash list`, in case the work was stashed.
+  4. Check the remote and other branches for a copy.
+  5. `git fsck --lost-found` to find dangling commits, and dangling blobs for changes that were staged but never committed.
+- Limit: changes that were never committed or staged cannot be recovered by Git. The editor's local history is the only long shot.
 
 ---
 
