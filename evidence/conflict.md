@@ -2,4 +2,4 @@
 
 This file is edited on two branches during evidence task E1 (see the Submission page).
 
-Preferred integration strategy: TBD
+Preferred integration strategy: rebase + fast-forward
