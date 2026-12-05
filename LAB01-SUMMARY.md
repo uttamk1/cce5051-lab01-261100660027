@@ -309,17 +309,35 @@ would have destroyed colleagues "add payment validation" commit
 **`git worktree list` with all four worktrees, and the "already used by worktree" error:**
 
 ```text
-TODO
+uttam@LAPTOP-RSK82GV4:~/cce5051-lab01-sandbox/ex09-agents-hub$ git worktree list
+/home/uttam/cce5051-lab01-sandbox/ex09-agents-hub  af1164b [main]
+/home/uttam/cce5051-lab01-sandbox/ex09-wt-auth     175db2c [agent/auth]
+/home/uttam/cce5051-lab01-sandbox/ex09-wt-billing  6f3b3ff [agent/billing]
+/home/uttam/cce5051-lab01-sandbox/ex09-wt-search   9059610 [agent/search]
+uttam@LAPTOP-RSK82GV4:~/cce5051-lab01-sandbox/ex09-agents-hub$ git switch agent/auth
+fatal: 'agent/auth' is already checked out at '/home/uttam/cce5051-lab01-sandbox/ex09-wt-auth'
 ```
 
-**Strategy I chose to integrate the agents' work, and why:** TODO
+**Strategy I chose to integrate the agents' work, and why:**
+rebase + fast-forward. because of its linear history that keeps each agent's commits.
 
-**Billing's wrong base: what goes wrong and how I fixed it:** TODO
+**Billing's wrong base: what goes wrong and how I fixed it:** 
+what would have gone wrong is that auth's commits would land twice or tangle the history, because billing carried its own old copies
+fixed it with git rebase --onto main agent/auth, done before auth was rebased.
 
 **Final `git lg` of main:**
 
 ```text
-TODO
+* a334e2e (HEAD -> main) Update changelog for billing
+* a333958 Add billing selftest
+* d2b072d Add invoice model
+* f01e6e0 Update changelog for search
+* fd126d7 Add search module
+* a2ca967 Update changelog for auth
+* 45e1745 Add auth module
+* 9cc6ad7 Add session TTL setting
+* af1164b Raise default timeout to 30s
+* 039ca14 Initial agents-hub
 ```
 
 ## Evidence tasks
