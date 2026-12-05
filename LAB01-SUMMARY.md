@@ -197,18 +197,42 @@ cant recover uncommitted changes, reflog only tracks commits, so anything u neve
 **Part A: the todo list I used:**
 
 ```text
-TODO
+pick d5ca5ab Add search index
+fixup 79a79bb fix typo in index
+fixup 952f825 fixup! Add search index
+reword 83ed699 wip
+fixup 5885252 WIP debug print
+fixup 89cd116 Add query parser
+fixup f268358 Remove debug print
+reword b7b02a2 add tests
 ```
 
 **Before / after `git log --oneline main..` and the tree ids:**
 
 ```text
-TODO
+before
+b7b02a2 (HEAD -> feature/search) add tests
+952f825 fixup! Add search index
+f268358 Remove debug print
+89cd116 Add query parser
+5885252 WIP debug print
+79a79bb fix typo in index
+83ed699 wip
+d5ca5ab Add search index
+tree before: 330c62f8a165d208f42487788cd8820ecb5a1203
+
+after
+180b771 (HEAD -> feature/search) Add search tests
+2a37137 Add query parser
+2eb3ab3 Add search index
+tree after:  330c62f8a165d208f42487788cd8820ecb5a1203
 ```
 
-**Why equal tree ids matter:** TODO
+**Why equal tree ids matter:**
+tree id is a fingerprint of all the files, if its the same as before, then rebase only changed the history( commits and messages) and not the code
 
-**Part B: reflog line and command used:** TODO
+**Part B: reflog line and command used:**
+
 
 **When I'd use `squash` instead of `fixup`:** TODO
 
