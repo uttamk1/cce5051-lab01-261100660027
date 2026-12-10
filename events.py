@@ -3,7 +3,7 @@
 EVENTS = [
     ("Mon", "Cloud club meetup"),
     ("Wed", "Placement talk"),
-    ("Fri", "Hackathon kick-of"),
+    ("Fri", "Hackathon kick-off"),
 ]
 
 
