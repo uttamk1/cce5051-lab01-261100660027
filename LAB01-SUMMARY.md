@@ -141,23 +141,10 @@ GitFlow. With a release only every three months and shops running old versions f
 **Output of `./scripts/check.sh all`:**
 
 ```text
-TODO
+(pending)
 ```
 
 ---
-
-## If you finished early (optional)
-
-<!-- Delete this section if you did not do it. -->
-
-**Stretch A · main is protected. The error a direct `git push` to main printed:**
-
-```text
-TODO
-```
-
-**Stretch B · the commit `git revert` made, and why revert suits a branch others already pulled:**
-TODO
 
 ## Use of AI tools
 
