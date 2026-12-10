@@ -141,7 +141,49 @@ GitFlow. With a release only every three months and shops running old versions f
 **Output of `./scripts/check.sh all`:**
 
 ```text
-(pending)
+== Setup
+  [PASS] this folder is a Git repository with a GitHub remote named origin
+  [PASS] user.name and user.email are set
+  [PASS] git pull is set to merge (pull.rebase false)
+== Step 1 · Commits that tell a story
+  [PASS] the typo is fixed: events.py says Hackathon kick-off
+  [PASS] a fix commit and a feat commit exist
+  [PASS] .gitignore lists .env
+  [PASS] .env was never committed
+== Step 2 · A commit hook the whole team shares
+  [PASS] core.hooksPath is .githooks
+  [PASS] .githooks/commit-msg is committed as executable (100755)
+  [PASS] .githooks/pre-commit is committed as executable (100755)
+  [PASS] .gitattributes forces LF line endings for the hooks
+  [PASS] README.md tells teammates to run git config core.hooksPath .githooks
+  [PASS] commit-msg refuses: added new event
+  [PASS] commit-msg refuses a subject longer than 72 characters
+  [PASS] commit-msg accepts: fix(events): sort events by day
+  [PASS] commit-msg accepts Git's own merge messages
+  [PASS] pre-commit refuses a staged .env file
+== Step 3 · A teammate pushes first
+  [PASS] main has a merge commit that joined two changes to events.py
+  [PASS] events.py has no conflict markers left
+  [PASS] the resolved line keeps both changes: Thu and Room 101
+  [PASS] python3 events.py still runs
+== Step 4 · A pull request
+  [PASS] main has the merge commit from your pull request
+  [PASS] a pull request had at least two commits (your change and the review fix)
+  [PASS] events.py has a count function with a docstring
+  [PASS] main is the only local branch left
+  [PASS] no deleted GitHub branches are still listed (git fetch --prune)
+== Step 5 · A release
+  [PASS] the tag v1.0.0 exists and is annotated
+  [PASS] v1.0.0 is on a commit of main
+  [PASS] v1.0.0 is pushed to GitHub
+== Whole history
+  [PASS] every commit message follows the rules (Git's own Merge/Revert messages are allowed)
+  [PASS] nothing left uncommitted
+  [PASS] main on GitHub is the same as your main (everything pushed)
+== LAB01-SUMMARY.md
+  [PASS] no TODO left
+
+33 passed, 0 failed
 ```
 
 ---
