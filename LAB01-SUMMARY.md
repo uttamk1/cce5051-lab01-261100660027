@@ -2,16 +2,16 @@
 
 <!--
 How to fill this in
-- Replace every TODO. `./scripts/check.sh summary` lists the ones you missed.
+- Replace every . `./scripts/check.sh summary` lists the ones you missed.
 - Paste REAL output from your terminal inside the ```text blocks. Trim long output, but don't edit it.
 - "In your own words" answers: 2 to 4 sentences that explain why, not only what.
 - Commit this file as you go, with a message such as: docs(summary): add step 2
 -->
 
-- **Name:** TODO
-- **ID:** TODO
-- **Repository:** TODO  <!-- https://github.com/<your-username>/cce5051-lab01-<your-id> -->
-- **Git version:** TODO  <!-- output of: git --version -->
+- **Name:** Uttam K
+- **ID:** 261100660027
+- **Repository:** https://github.com/uttamk1/cce5051-lab01-261100660027  <!-- https://github.com/<your-username>/cce5051-lab01-<your-id> -->
+- **Git version:** 2.34.1  <!-- output of: git --version -->
 
 ---
 
@@ -20,11 +20,14 @@ How to fill this in
 **`git log --oneline` after step 1:**
 
 ```text
-TODO
+134cc87 (HEAD -> main, origin/main, origin/HEAD) chore: ignore env files
+3769428 feat(events): add the open source sprint the cloud club asked for the sprint to be listed
+bdf03f1 fix(events): correct the hackathon title
+dd746f1 Initial commit
 ```
 
 **`git diff` and `git diff --staged` both showed something different. In your own words, what does each one compare?**
-TODO
+`git diff` compares the files in my working folder with the staging area, so it shows changes I have made but not yet `git add`ed. `git diff --staged` compares the staging area with the last commit, so it shows exactly what will go into the next commit. That is why after `git add events.py`, plain `git diff` showed nothing but `git diff --staged` showed the kick-of to kick-off fix.
 
 ## Step 2 · A commit hook the whole team shares
 
