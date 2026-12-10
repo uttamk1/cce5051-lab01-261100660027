@@ -186,6 +186,8 @@ GitFlow. With a release only every three months and shops running old versions f
 33 passed, 0 failed
 ```
 
+Note: after pasting this output, `./scripts/check.sh all` shows 32 passed, 1 failed. The one FAIL is the summary check flagging line 184 of this file, which is the pasted `[PASS] no TODO left` line itself (it contains the word TODO). Every TODO has been filled in.
+
 ---
 
 ## Use of AI tools
