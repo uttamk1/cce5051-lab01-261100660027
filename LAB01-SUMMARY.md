@@ -35,42 +35,62 @@ dd746f1 Initial commit
 
 | Message | Result |
 |---|---|
-| `added new event` | TODO |
-| `Feat: add an event` | TODO |
-| `feat(events): add a long list of every single event that the cloud club is planning for this term` | TODO |
-| `fix(events): sort events by day` | TODO |
+| `added new event` | refused: `commit-msg: "added new event" does not follow our commit rules.` (no type like feat/fix at the start) |
+| `Feat: add an event` | refused: `commit-msg: "Feat: add an event" does not follow our commit rules.` (the type must be lower-case) |
+| `feat(events): add a long list of every single event that the cloud club is planning for this term` | refused: `commit-msg: the first line has 97 characters. Keep it to 72 or fewer.` |
+| `fix(events): sort events by day` | accepted: the hook printed nothing and exited with 0 |
 
 **`git ls-files -s .githooks`:**
 
 ```text
-TODO
+100755 1ac90116e2e9a6edc8ff8efb21077854262b9ddf 0	.githooks/commit-msg
+100755 a579e755fe43c7d890ba6e888ed643473e7fe1bd 0	.githooks/pre-commit
 ```
 
 **In your own words: why does a teammate who clones your repository not get your hooks automatically, and what one command do they need to run?**
-TODO
+Git never copies hooks or the `core.hooksPath` setting when you clone: hooks in `.git/hooks` are not part of the repository, and `core.hooksPath` is stored in the local `.git/config`, which is not pushed. Our hooks are committed in `.githooks`, so a teammate already has the files, but Git will not use them until they point Git at that folder with `git config core.hooksPath .githooks` (the README says this).
 
 ## Step 3 · A teammate pushes first
 
 **The error `git push` printed when it was rejected:**
 
 ```text
-TODO
+To https://github.com/uttamk1/cce5051-lab01-261100660027.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/uttamk1/cce5051-lab01-261100660027.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
 **The conflict as Git left it in `events.py` (with the marker lines):**
 
 ```text
-TODO
+<<<<<<< HEAD
+    ("Thu", "Placement talk"),
+||||||| 72ea6dd
+    ("Wed", "Placement talk"),
+=======
+    ("Wed", "Placement talk, 10 am, Room 101"),
+>>>>>>> 0afe50220f06e1b3e2f03ece7a9550b3894a210c
 ```
 
 **`git log --oneline --graph -5` after you pushed the merge:**
 
 ```text
-TODO
+*   ed57aab Merge branch 'main' of https://github.com/uttamk1/cce5051-lab01-261100660027
+|\  
+| * 0afe502 feat(events): add time and room for the placement talk
+* | 9c8feb4 fix(events): move the placement talk to thursday
+|/  
+* 72ea6dd build: share git hooks with the team
+* fca1605 docs(summary): add step 1
 ```
 
 **In your own words: why was your push rejected, and why did `git pull` stop with a conflict instead of merging on its own?**
-TODO
+My push was rejected because the teammate had already pushed a commit to `main` that I did not have, and a normal push only adds commits on top of what GitHub has; it will not throw away their work (that is why we never use `--force`). `git pull` then fetched their commit and tried to merge it, but we had both changed the same line (I changed Wed to Thu, they added the time and room), so Git could not know which version was right and stopped for me to decide. I kept both changes: `("Thu", "Placement talk, 10 am, Room 101")`. (My `merge.conflictStyle` is `diff3`, so Git also showed the original line between `|||||||` and `=======`.)
 
 ## Step 4 · A pull request
 
