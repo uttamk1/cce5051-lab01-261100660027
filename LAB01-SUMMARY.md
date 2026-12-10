@@ -94,14 +94,21 @@ My push was rejected because the teammate had already pushed a commit to `main` 
 
 ## Step 4 · A pull request
 
-**Link to your merged pull request:** TODO
+**Link to your merged pull request:** https://github.com/uttamk1/cce5051-lab01-261100660027/pull/1
 
-**Who reviewed it, and what did they ask for?** TODO
+**Who reviewed it, and what did they ask for?** I worked alone, so the review was done from my own account (uttamk1). On the `def count(events):` line it asked: "Please add a docstring that says what count returns." I added the docstring in a second commit (`docs(events): explain what count returns`), replied "Done" and resolved the conversation, then merged with a merge commit and deleted the branch.
 
 **`git log --oneline --graph -5` on main after `git pull`:**
 
 ```text
-TODO
+*   61080da Merge pull request #1 from uttamk1/feature/count
+|\  
+| * d0721ec docs(events): explain what count returns
+| * 35e2ee5 feat(events): show how many events there are
+* | b09fc69 docs(summary): add steps 2 and 3
+|/  
+*   ed57aab Merge branch 'main' of https://github.com/uttamk1/cce5051-lab01-261100660027
+|\  
 ```
 
 ## Step 5 · A release, and which workflow you used
@@ -109,14 +116,25 @@ TODO
 **`git show v1.0.0 --stat` (first 12 lines are enough):**
 
 ```text
-TODO
+tag v1.0.0
+Tagger: uttamk1 <uttamk102002@gmail.com>
+Date:   Thu Dec 10 16:34:03 2026 +0530
+
+Release 1.0.0
+
+commit 61080daaa61634a763e2a0f7ede9facc36c41107
+Merge: b09fc69 d0721ec
+Author: uttamk1 <109649940+uttamk1@users.noreply.github.com>
+Date:   Thu Dec 10 16:33:00 2026 +0530
+
+    Merge pull request #1 from uttamk1/feature/count
 ```
 
 **Which workflow did this repository follow today: trunk-based development, GitHub flow or GitFlow? Give two facts from your history that show it.**
-TODO
+GitHub flow, which is a simple form of trunk-based development. First, `main` is the only long-lived branch: there is no `develop` or `release/*` branch, and the one feature branch (`feature/count`) lived for a few minutes and was merged through pull request #1 and then deleted. Second, the release was made by tagging `v1.0.0` straight on a commit of `main` (the PR merge commit `61080da`), not by cutting a release branch.
 
 **A team ships a desktop app once every three months, and shops keep using old versions for a year. Which workflow would you choose for them, and why?**
-TODO
+GitFlow. With a release only every three months and shops running old versions for a year, the team needs long-lived release branches: each release (for example `release/1.2`) can get its own hotfix branches and patch tags like `v1.2.1`, while new work carries on in `develop` for the next version. Trunk-based development assumes everyone runs the latest `main`, which is not true for this app, so it would make fixing an old version much harder.
 
 ## Step 6 · Self-check
 
@@ -144,4 +162,4 @@ TODO
 ## Use of AI tools
 
 <!-- Say which tool you used and for what, or write "None". -->
-TODO
+Claude (Anthropic) was used throughout. It explained the steps, and for steps 2 to 5 it ran the Git and GitHub commands in my Ubuntu (WSL) terminal on my request: the hook tests, the teammate clone and conflict resolution, the pull request with its review comment, reply and merge (through the GitHub API with my login), and the v1.0.0 tag. It also wrote the answers and filled in this summary from that real output. Step 1 and setup I typed myself with its instructions.
