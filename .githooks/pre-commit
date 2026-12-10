@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stop the commit if a .env file is staged.
+if git diff --cached --name-only | grep -q '\.env$'; then
+  echo "pre-commit: .env files hold secrets. Unstage it with: git restore --staged .env"
+  exit 1
+fi

@@ -16,3 +16,9 @@ python3 events.py
 | `LAB01-SUMMARY.md` | **Your deliverable.** Fill it in as you work through the lab. |
 | `scripts/check.sh` | Self-check: tells you which steps are done. It gives no marks. |
 | `scripts/cleanup.sh` | The last step of the lab: removes your work and sign-in from the lab machine |
+
+## After cloning
+
+Turn on the shared Git hooks once:
+
+    git config core.hooksPath .githooks

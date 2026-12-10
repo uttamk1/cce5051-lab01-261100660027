@@ -1,0 +1,20 @@
+#!/bin/sh
+# Check the first line of the commit message. $1 is the path of the file that holds it.
+first_line=$(head -n 1 "$1" | tr -d '\r')    # tr removes Windows line endings
+
+case "$first_line" in
+  "Merge "*|"Revert "*) exit 0 ;;            # messages that Git writes itself
+esac
+
+pattern='^(feat|fix|docs|style|refactor|test|chore|ci|build|perf|revert)(\([a-z0-9-]+\))?!?: [a-z](.*[^.])?$'
+if ! echo "$first_line" | grep -Eq "$pattern"; then
+  echo "commit-msg: \"$first_line\" does not follow our commit rules."
+  echo "  Format:  type(scope): subject      (the scope is optional)"
+  echo "  Subject: starts with a lower-case letter, no full stop at the end"
+  exit 1
+fi
+
+if [ ${#first_line} -gt 72 ]; then
+  echo "commit-msg: the first line has ${#first_line} characters. Keep it to 72 or fewer."
+  exit 1
+fi
