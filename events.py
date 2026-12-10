@@ -1,0 +1,17 @@
+"""Print this week's campus events."""
+
+EVENTS = [
+    ("Mon", "Cloud club meetup"),
+    ("Wed", "Placement talk"),
+    ("Fri", "Hackathon kick-of"),
+]
+
+
+def show(events):
+    for day, title in events:
+        print(f"{day}: {title}")
+
+
+if __name__ == "__main__":
+    print("Campus events this week")
+    show(EVENTS)
